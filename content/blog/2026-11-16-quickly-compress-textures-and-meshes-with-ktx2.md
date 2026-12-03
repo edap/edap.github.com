@@ -65,8 +65,9 @@ podman run --rm -v "$PWD":/workspace:rw -w /workspace \
 - `--rm` deletes the container when the command finishes.
 - `-v "$PWD":/workspace:rw` mounts the current folder inside the container, with read and write access.
 - `-w /workspace` runs the command from that folder, so you can use relative paths.
+- `<command>` is the tool and arguments you want to execute inside the container (such as `ktx` ... or `gltf-transform` ...), more about this in the examples below, where I replace `<command>` with `ktx create`.
 
-With rootless Podman, the files created inside the container belong to your user on the host, not to `root`. On distributions with SELinux enabled (Fedora, RHEL), add `:Z` to the volume (`-v "$PWD":/workspace:rw,Z`), otherwise the container cannot read the folder.
+With rootless Podman, the files created inside the container belong to your user on the host, not to `root`. On distributions with SELinux enabled (like Fedora or RHEL), add `:Z` to the volume (`-v "$PWD":/workspace:rw,Z`), otherwise the container cannot read the folder.
 
 I define an alias for this line because is too long for my lazy soul:
 
@@ -74,7 +75,7 @@ I define an alias for this line because is too long for my lazy soul:
 alias gltfktx='podman run --rm -v "$PWD":/workspace:rw -w /workspace docker.io/edap/gltf-transform-ktx2:v1.0.0'
 ```
 
-And I use this alias in all the next examples. The mesh example uses the [DamagedHelmet](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/DamagedHelmet) model from the Khronos glTF samples repository.
+And I use this alias in all the next examples.
 
 ### Compress a single image
 
@@ -96,6 +97,8 @@ gltfktx ktx create \
 You now have your `example.ktx2` texture ready to use. 
 
 ### Compress a mesh
+
+The mesh example below uses the [DamagedHelmet](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/DamagedHelmet) model from the Khronos glTF samples repository.
 
 When compressing a `.glb` mesh that contains materials with textures, `gltf-transform` convert to KTX2 the textures contained in the material.
 
@@ -120,7 +123,7 @@ Here we run `sh -c` inside the container, so the whole chain runs in a single co
 - `resize` limits the textures to 1024x1024, keeping the aspect ratio. It never upscales.
 - `etc1s` converts all the textures to KTX2 with ETC1S compression. `--quality` is the same as `--qlevel` above, from 1 to 255. glTF-Transform also has a `uastc` command, if you need higher quality. With `--verbose` you see the `ktx create` commands that it runs for each texture.
 
-In my personal experience, sometime models brakes when they are complex, with a lot of materials and when I try to compress them too much. My suggestion is to do this optimization iteratively. Start by using only etc1s, than add the rest. The `weld` option is that one that in my personal experience, caused more trouble.
+In my personal experience, sometime models brakes when they are complex, with a lot of materials and when I try to compress them too much. My suggestion is to do this optimization iteratively. Start by using only etc1s, than add the rest. The `weld` option is that one that in my personal experience caused more trouble.
 
 Once we are done, we can also compress the mesh using Google's Draco:
 
