@@ -5,7 +5,7 @@ layout: single-medium-column
 ---
 <!-- {{< keepitfree >}} -->
 
-{{< video-4-3 url="https://player.vimeo.com/video/128782688">}}
+<!-- {{< video-4-3 url="https://player.vimeo.com/video/128782688">}} -->
 
 I am a software developer and and artist based in Berlin. I co-founded the [IOCOSE](http://iocose.org) art collective and lectured at Universität der Künste in the [New Media](https://newmedia.udk-berlin.de/about) department.
 
